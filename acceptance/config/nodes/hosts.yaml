@@ -1,25 +1,26 @@
 ---
 HOSTS:
-  ubuntu2204:
-    platform: ubuntu-2204-64
-    roles:
-      - agent
+  debian13-64-1.example.com:
+    platform: debian-13-amd64
     hypervisor: lima
     lima:
-      url: template://ubuntu-lts
-  oraclelinux8:
-    platform: el-8-x86_64
+      url: template:debian-13
     roles:
-      - master
       - agent
-      - dashboard
-      - database
-      - classifier
       - default
+  almalinux10-64-1:
+    platform: el-10-x86_64
     hypervisor: lima
     lima:
-      url: template://oraclelinux-8
+      url: template:almalinux-10
+    roles:
+      - agent
+  ubuntu2604-64-1:
+    platform: ubuntu-26.04-amd64
+    hypervisor: lima
+    lima:
+      url: template:ubuntu-26.04
+    roles:
+      - agent
 CONFIG:
-  nfs_server: none
-  consoleport: 443
   log_level: verbose

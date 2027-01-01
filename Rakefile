@@ -34,22 +34,11 @@ namespace :test do
   namespace :acceptance do
     desc 'A quick acceptance test, named because it has no pre-suites to run'
     task :quick do
-      # setup & load_path of beaker's acceptance base and lib directory
-      beaker_gem_spec = Gem::Specification.find_by_name('beaker')
-      beaker_gem_dir = beaker_gem_spec.gem_dir
-      beaker_test_base_dir = File.join(beaker_gem_dir, 'acceptance/tests/base')
-      load_path_option = File.join(beaker_gem_dir, 'acceptance/lib')
-      keyfile = ENV['KEY'] || "#{Dir.home}/.ssh/id_rsa"
-
-      beaker_cmd = [
-        'beaker',
-        '--hosts', 'acceptance/config/nodes/hosts.yaml',
-        '--tests', beaker_test_base_dir,
-        '--log-level', 'debug',
-        '--load-path', load_path_option,
-      ]
-      beaker_cmd << '--keyfile' << keyfile if File.exist?(keyfile)
-      sh(*beaker_cmd)
+      sh('beaker',
+         '--hosts', 'acceptance/config/nodes/hosts.yaml',
+         '--tests', 'acceptance/tests/',
+         '--log-level', 'debug',
+         '--debug')
     end
   end
 end

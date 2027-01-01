@@ -47,11 +47,32 @@ jobs:
       - name: Build gem
         run: gem build --strict --verbose *.gemspec
 
+  acceptance:
+    name: Acceptance
+    runs-on: ubuntu-26.04
+    timeout-minutes: 45
+    needs: rubocop_and_matrix
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Setup Lima
+        uses: lima-vm/lima-actions/setup@55627e31b78637bf254a8b2a14da8ea7d12564e5 # v1.1.0
+      - name: Install Ruby 3.2
+        uses: ruby/setup-ruby@c04864c8440636611d91260c6d4f607989d5d39e # v1.351.0
+        with:
+          ruby-version: "3.2"
+          bundler-cache: true
+      - name: Run acceptance tests
+        run: bundle exec rake test:acceptance
+      - name: Check that no VMs are left
+        if: always()
+        run: test -z "$(limactl list -q | tee /dev/stderr)"
+
   tests:
     if: always()
     needs:
       - rubocop_and_matrix
       - test
+      - acceptance
     runs-on: ubuntu-26.04
     name: Test suite
     steps:
